@@ -4,7 +4,7 @@ const assert = require('node:assert');
 const fs = require('fs');
 const os = require('os');
 const path = require('path');
-const { validate, renderPage, createSource, longDate } = require('../lib/providers');
+const { validate, renderPage, createSource, loadSnapshot, longDate } = require('../lib/providers');
 
 const PAYLOAD = {
   last_updated: '2026-12-21',
@@ -47,10 +47,28 @@ test('longDate', () => {
   assert.strictEqual(longDate('2026-01-07'), 'January 7, 2026');
 });
 
-test('with no good copy ever fetched, the source has nothing (never an empty list)', async () => {
+test('the committed snapshot is a valid, non-empty list', () => {
+  const snap = loadSnapshot();
+  assert.ok(snap.providers.length > 0);
+  assert.match(snap.last_updated, /^\d{4}-\d{2}-\d{2}$/);
+});
+
+test('with neither a live nor a saved copy, the snapshot is served (never empty)', async () => {
   const src = createSource({ url: 'x', fetch: failFetch, cacheFile: tmpFile(), log: () => {} });
-  assert.strictEqual(await src.get(), null);
-  assert.strictEqual(src.ready(), false);
+  const data = await src.get();
+  assert.deepStrictEqual(data, loadSnapshot());
+  assert.ok(data.providers.length > 0);
+  assert.strictEqual(src.origin(), 'fallback');
+  assert.strictEqual(src.hasCopy(), false);
+  const page = renderPage(TEMPLATE, data);
+  assert.ok(page.includes(`Last Updated: ${longDate(data.last_updated)}`));
+  assert.ok(page.includes(data.providers[0].public_name));
+});
+
+test('an empty snapshot is refused at start', () => {
+  const file = tmpFile();
+  fs.writeFileSync(file, JSON.stringify({ last_updated: '2026-12-21', providers: [] }));
+  assert.throws(() => createSource({ url: 'x', fetch: failFetch, cacheFile: tmpFile(), snapshotFile: file, log: () => {} }));
 });
 
 test('a failed refresh keeps serving the last good copy', async () => {
@@ -64,12 +82,13 @@ test('a failed refresh keeps serving the last good copy', async () => {
   fetchImpl = failFetch;
   await src.refresh();
   assert.strictEqual((await src.get()).providers.length, 2);
+  assert.strictEqual(src.origin(), 'live');
 });
 
 test('the last good copy survives a restart through the cache file', async () => {
   const file = tmpFile();
   await createSource({ url: 'x', fetch: okFetch(PAYLOAD), cacheFile: file, log: () => {} }).get();
   const restarted = createSource({ url: 'x', fetch: failFetch, cacheFile: file, log: () => {} });
-  assert.ok(restarted.ready());
+  assert.strictEqual(restarted.origin(), 'saved');
   assert.strictEqual((await restarted.get()).last_updated, '2026-12-21');
 });

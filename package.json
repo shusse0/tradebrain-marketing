@@ -3,7 +3,8 @@
   "version": "1.0.0",
   "scripts": {
     "start": "node server.js",
-    "test": "node --test test/providers.test.js"
+    "test": "node --test test/providers.test.js",
+    "refresh-snapshot": "node scripts/refresh-snapshot.js"
   },
   "engines": {
     "node": ">=18"
