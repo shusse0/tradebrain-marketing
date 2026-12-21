@@ -2,9 +2,13 @@
   "name": "tradebrain-marketing",
   "version": "1.0.0",
   "scripts": {
-    "start": "npx serve . -l $PORT"
+    "start": "node server.js",
+    "test": "node --test test/providers.test.js"
+  },
+  "engines": {
+    "node": ">=18"
   },
   "dependencies": {
-    "serve": "^14.0.0"
+    "serve-handler": "^6.1.6"
   }
 }
