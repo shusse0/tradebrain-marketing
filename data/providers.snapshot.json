@@ -1,0 +1,71 @@
+{
+  "last_updated": "2026-12-21",
+  "providers": [
+    {
+      "public_name": "Anthropic",
+      "public_purpose": "SRA analysis for classification, licensing and screening review",
+      "data_shared": "Product descriptions, documents and questions you submit for analysis",
+      "privacy_url": "https://www.anthropic.com/legal/privacy"
+    },
+    {
+      "public_name": "OpenAI",
+      "public_purpose": "Backup SRA analysis, used only when the main SRA provider is unavailable",
+      "data_shared": "Product descriptions, documents and questions you submit for analysis",
+      "privacy_url": "https://openai.com/policies/privacy-policy/"
+    },
+    {
+      "public_name": "Resend",
+      "public_purpose": "Email delivery",
+      "data_shared": "Email addresses, names and email content (invitations, sign-in codes, alerts and reports)",
+      "privacy_url": "https://resend.com/legal/privacy-policy"
+    },
+    {
+      "public_name": "International Trade Administration (trade.gov)",
+      "public_purpose": "Checking party names against the U.S. Consolidated Screening List in export licensing checks",
+      "data_shared": "Names and countries of the parties you enter for a licensing check",
+      "privacy_url": "https://www.trade.gov/privacy-policy"
+    },
+    {
+      "public_name": "Stripe",
+      "public_purpose": "Subscription billing",
+      "data_shared": "Billing name, email address and payment details (entered on Stripe's own page)",
+      "privacy_url": "https://stripe.com/privacy"
+    },
+    {
+      "public_name": "New Relic",
+      "public_purpose": "Application performance monitoring",
+      "data_shared": "Technical request data such as page addresses, response times, errors and IP addresses",
+      "privacy_url": "https://newrelic.com/termsandconditions/privacy"
+    },
+    {
+      "public_name": "Railway",
+      "public_purpose": "Hosting of the Service and its databases",
+      "data_shared": "All Service data, including account details and the records you create",
+      "privacy_url": "https://railway.com/legal/privacy"
+    },
+    {
+      "public_name": "GitHub",
+      "public_purpose": "Backup storage",
+      "data_shared": "Encrypted backup files only",
+      "privacy_url": "https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement"
+    },
+    {
+      "public_name": "Google Fonts",
+      "public_purpose": "Web fonts for the Service's pages",
+      "data_shared": "Your IP address and browser details when your browser loads the fonts",
+      "privacy_url": "https://policies.google.com/privacy"
+    },
+    {
+      "public_name": "Cloudflare (cdnjs)",
+      "public_purpose": "Script library delivery for the Service's pages",
+      "data_shared": "Your IP address and browser details when your browser loads the scripts",
+      "privacy_url": "https://www.cloudflare.com/privacypolicy/"
+    },
+    {
+      "public_name": "jsDelivr",
+      "public_purpose": "Script library delivery for the Service's pages",
+      "data_shared": "Your IP address and browser details when your browser loads the scripts",
+      "privacy_url": "https://www.jsdelivr.com/terms/privacy-policy-jsdelivr-net"
+    }
+  ]
+}
